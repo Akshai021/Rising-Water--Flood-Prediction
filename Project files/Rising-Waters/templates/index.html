@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rising Waters - Input Parameters</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Floods Prediction</div>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Enter Environmental Parameters</h2>
+        <form action="{{ url_for('predict') }}" method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="cloud_cover">Cloud Cover (%)</label>
+                    <input type="number" step="any" id="cloud_cover" name="cloud_cover" placeholder="Cloud Cover Percentage (%)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="annual_rain">Annual Rain Fall (mm)</label>
+                    <input type="number" step="any" id="annual_rain" name="annual_rain" placeholder="Enter Annual Rain Fall in mm" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jan_feb">Jan-Feb Rainfall (mm)</label>
+                    <input type="number" step="any" id="jan_feb" name="jan_feb" placeholder="Jan-Feb Rainfall in mm" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mar_may">March-May Rainfall (mm)</label>
+                    <input type="number" step="any" id="mar_may" name="mar_may" placeholder="March-May Rainfall in mm" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jun_sep">June-September Rainfall (mm)</label>
+                    <input type="number" step="any" id="jun_sep" name="jun_sep" placeholder="June-September Rainfall in mm" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Predict</button>
+        </form>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
